@@ -11,10 +11,9 @@ A low-overhead, zero-dependency Python library designed to render smooth, mathem
 - **Zero-Dependency:** Standard library only, no external wheels required.
 
 ## Installation
-Install from source or copy into your local python environment:
+TermAnimate is bundled within the `omniscribe` package. To install it directly from PyPI:
 ```bash
-cd termanimate
-pip install -e .
+pip install omniscribe
 ```
 
 ## Quick Start
