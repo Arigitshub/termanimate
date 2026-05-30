@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TermAnimate | Mathematical Terminal Graphics Engine</title>
+    <meta name="description" content="Technical documentation and usage guide for TermAnimate, a zero-dependency ANSI graphics engine for smooth terminal-native math animations.">
+    <meta name="keywords" content="TermAnimate, ANSI graphics, Python console animations, mathematical waves, Matrix rain python">
+    <meta name="author" content="SoberMind Labs">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: hsl(230, 25%, 7%);
+            --card-bg: rgba(13, 20, 38, 0.45);
+            --cyan-accent: hsl(186, 100%, 48%);
+            --magenta-accent: hsl(310, 100%, 48%);
+            --border-glow: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Top Navigation Header */
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-glow);
+            margin-bottom: 4rem;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--cyan-accent);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan-accent), var(--magenta-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Doc Header */
+        .hero {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--cyan-accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        /* Live Preview Simulator */
+        .preview-section {
+            background: rgba(10, 15, 30, 0.8);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .preview-window {
+            height: 300px;
+            background: #050814;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Content Sections */
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 3rem 0 1.5rem 0;
+            border-left: 4px solid var(--cyan-accent);
+            padding-left: 1rem;
+        }
+
+        p {
+            color: #cbd5e0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Code Block */
+        pre {
+            background: #0d1117;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        code {
+            color: #e1e4e8;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: var(--cyan-accent);
+        }
+
+        .list-items {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .list-items li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #cbd5e0;
+        }
+
+        .list-items li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--cyan-accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="file:///D:/sobermind-labs/index.html" class="back-link" id="back-home">&larr; Back to SoberMind Labs</a>
+            <div class="logo">TermAnimate Docs</div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="badge">Ecosystem Project E</span>
+            <h1 id="title-main">TermAnimate</h1>
+            <p class="lead">A terminal-native mathematical graphics library using 24-bit True Color ANSI escape characters to build complex animations directly in raw power shells.</p>
+        </section>
+
+        <!-- Live Visual Simulator -->
+        <div class="preview-section" id="canvas-preview-panel">
+            <div class="preview-header">
+                <span>SIMULATOR: LIVE RENDER (SINE WAVE INTERFERENCE)</span>
+                <span>STATUS: RUNNING (60 FPS)</span>
+            </div>
+            <div class="preview-window">
+                <canvas id="waveCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Documentation -->
+        <section id="docs-content">
+            <h2>Introduction</h2>
+            <p>TermAnimate is designed for command-line developers who want to output premium fluid transitions, console wave movements, or physics particle effects without importing bulky UI packages or desktop GUI wrappers. Operating entirely through standard stdout prints and raw ANSI operations, it bypasses the heavy overhead of standard windows systems.</p>
+
+            <h2>Installation</h2>
+            <p>To register the package as a local development library, run the following setup commands inside the project repository:</p>
+            <pre><code>cd D:\termanimate
+pip install -e .</code></pre>
+
+            <h2>CLI Usage</h2>
+            <p>Launch the interactive interface wizard directly using the global execution entry point:</p>
+            <pre><code>termanimate --demo sine
+termanimate --demo matrix --duration 10
+termanimate --demo fountain
+termanimate --demo pulse</code></pre>
+
+            <h2>Programmatic API Specification</h2>
+            <p>Import TermAnimate classes to dynamically update your own command-line utilities:</p>
+            <pre><code>import time
+import shutil
+<span class="highlight">from termanimate import SineWave</span>
+
+size = shutil.get_terminal_size()
+engine = SineWave()
+
+# Main render loop
+while True:
+    frame = engine.draw(size.columns, size.lines)
+    print(frame)
+    time.sleep(0.04)</code></pre>
+
+            <h2>Core Animation Algorithms</h2>
+            <ul class="list-items">
+                <li><strong>SineWave:</strong> Uses double trigonometric equation sweeps: <code>sin(x * 0.1 + phase) + cos(x * 0.05 - phase * 0.5)</code> to compile organic, shifting interference nodes.</li>
+                <li><strong>MatrixRain:</strong> Updates column tracker coordinates asynchronously to simulate falling digit paths with custom character trail decaying structures.</li>
+                <li><strong>ParticleFountain:</strong> Models simplified velocity gravity equations <code>vy += 0.1</code> to launch character systems that shift dynamically down the color scale as their lifetimes degrade.</li>
+                <li><strong>TextPulse:</strong> Highlights central content characters with a mathematical radial glow field expanding from the coordinates midpoint.</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Live Canvas JS Logic -->
+    <script>
+        const canvas = document.getElementById("waveCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let width = canvas.width = canvas.offsetWidth;
+        let height = canvas.height = canvas.offsetHeight;
+
+        window.addEventListener("resize", () => {
+            width = canvas.width = canvas.offsetWidth;
+            height = canvas.height = canvas.offsetHeight;
+        });
+
+        let phase = 0;
+
+        function drawWave() {
+            ctx.fillStyle = "rgba(5, 8, 20, 0.2)"; // Trail fade
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            // Draw grid dots
+            for (let x = 0; x < width; x += 30) {
+                for (let y = 0; y < height; y += 30) {
+                    const dist = Math.sqrt((x - width/2)**2 + (y - height/2)**2);
+                    const dotGlow = Math.sin(dist * 0.01 - phase * 0.5);
+                    if (dotGlow > 0.8) {
+                        ctx.fillStyle = "rgba(224, 0, 255, 0.25)";
+                        ctx.fillRect(x, y, 2, 2);
+                    }
+                }
+            }
+
+            // Draw primary sine line
+            for (let x = 0; x < width; x++) {
+                const val1 = Math.sin(x * 0.008 + phase);
+                const val2 = Math.cos(x * 0.004 - phase * 0.5);
+                const val = (val1 + val2) / 2.0;
+                
+                const y = height / 2 + val * (height / 3);
+                
+                // Color transition mapped by coordinates
+                const hue = (x * (360 / width) + phase * 20) % 360;
+                ctx.strokeStyle = `hsl(${hue}, 100%, 55%)`;
+                
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+
+            phase += 0.04;
+            requestAnimationFrame(drawWave);
+        }
+
+        drawWave();
+    </script>
+</body>
+</html>
