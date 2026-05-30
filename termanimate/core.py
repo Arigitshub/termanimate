@@ -9,6 +9,10 @@ import argparse
 # Enable ANSI escape sequences on Windows
 if sys.platform == "win32":
     os.system("")  # Activates VT100 processing
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 # ANSI Escape Sequences
 CLEAR = "\033[2J"
